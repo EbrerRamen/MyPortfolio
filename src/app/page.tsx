@@ -10,6 +10,7 @@ import {
   ArrowRight,
   Github,
   Linkedin,
+  Briefcase,
 } from 'lucide-react';
 
 export default function Home() {
@@ -44,7 +45,7 @@ export default function Home() {
           className="relative z-10 text-center max-w-4xl mx-auto px-4"
         >
           <span className="text-indigo-400 font-medium uppercase tracking-wider text-sm mb-3 block">
-            Full Stack Developer
+            Trainee Application Analyst · Full Stack Developer
           </span>
 
           <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
@@ -98,9 +99,14 @@ export default function Home() {
               <span className="text-indigo-400">
                 Computer Science and Engineering
               </span>{' '}
-              undergraduate at{' '}
+              graduate from{' '}
               <span className="text-indigo-400">BRAC University</span> (CGPA:
-              3.70/4.00). I specialize in{' '}
+              3.70/4.00), currently working as a{' '}
+              <span className="text-indigo-400">
+                Trainee Application Analyst
+              </span>{' '}
+              at <span className="text-indigo-400">Data Edge Limited</span>. I
+              specialize in{' '}
               <span className="text-indigo-400">web development</span> and{' '}
               <span className="text-indigo-400">machine learning</span>,
               focusing on clean UI, scalability, and intelligent systems.
@@ -129,7 +135,10 @@ export default function Home() {
                       <p className="font-semibold text-white">
                         Secondary School Certificate
                       </p>
-                      <p>Motijheel Govt. Boys’ High School, 2018 — GPA: 5.00 / 5.00</p>
+                      <p>
+                        Motijheel Govt. Boys’ High School, 2018 — GPA: 5.00 /
+                        5.00
+                      </p>
                     </li>
                   </ul>
                 ),
@@ -193,6 +202,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ================= EXPERIENCE SECTION ================= */}
+      <section id="experience" className={sections.wrapper}>
+        <div className={`${sections.gradient} pointer-events-none`}></div>
+        <div className={sections.container}>
+          <motion.div {...fadeUp()} className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
+              Experience
+            </h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              My professional journey so far.
+            </p>
+          </motion.div>
+
+          <div className="max-w-3xl mx-auto space-y-8">
+            {[
+              {
+                role: 'Trainee Application Analyst',
+                company: 'Data Edge Limited',
+                period: 'October 2026 – Present',
+              },
+            ].map((job, i) => (
+              <motion.div
+                key={`${job.company}-${job.role}`}
+                {...fadeUp(0.2 * i)}
+                className="bg-gray-900/50 p-8 rounded-2xl border border-gray-800 shadow-xl hover:border-indigo-500/50 transition-all"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-400">
+                      <Briefcase className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">
+                        {job.role}
+                      </h3>
+                      <p className="text-indigo-400 font-medium">
+                        {job.company}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-sm text-gray-400 sm:text-right">
+                    {job.period}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ================= PROJECTS SECTION ================= */}
       <section id="projects" className={sections.wrapper}>
         <div className={`${sections.gradient} pointer-events-none`}></div>
@@ -228,7 +287,7 @@ export default function Home() {
                   'Full-stack platform analyzing resumes, providing skill feedback, and generating tailored cover letters.',
                 link: 'https://ai-career-coach-one-rho.vercel.app',
               },
-                            {
+              {
                 title: 'Movie Finder Web App',
                 description:
                   'React-based web app to explore trending movies in real-time via the TMDB API. Built with Appwrite and deployed on Vercel.',
@@ -484,7 +543,9 @@ export default function Home() {
       <footer className="py-16 bg-black/50 border-t border-gray-800 text-center">
         <motion.div {...fadeUp()}>
           <h3 className="text-2xl font-bold text-white mb-2">Abrar Rahman</h3>
-          <p className="text-gray-400 mb-6">Full Stack Developer</p>
+          <p className="text-gray-400 mb-6">
+            Trainee Application Analyst · Full Stack Developer
+          </p>
           <div className="flex justify-center gap-6 mb-6">
             {[
               { icon: Github, href: 'https://github.com/EbrerRamen' },

@@ -104,21 +104,27 @@
 
 /* === Base Layer === */
 @layer base {
-  button,
-  input,
-  select,
-  textarea {
-    @apply border border-gray-600 outline-none ring-1 ring-inset ring-gray-500/50;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-gradient-to-br from-gray-900 to-black text-gray-200;
+    @apply bg-zinc-950 text-zinc-400 antialiased;
   }
 
-  button:focus,
-  input:focus,
-  select:focus,
-  textarea:focus {
-    @apply ring-2 ring-indigo-500;
+  ::selection {
+    @apply bg-indigo-500/30 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-indigo-400/70 ring-offset-2 ring-offset-zinc-950;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
